@@ -1,0 +1,160 @@
+@font-face {
+  font-family: "NotoSansSC-Black";
+  src: url("../fonts/NotoSansSC-Black.woff2") format("woff2"),
+       url("../fonts/NotoSansSC-Black.woff") format("woff"),
+       url("../fonts/NotoSansSC-Black.ttf") format("truetype");
+  font-weight: 900; 
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RedHatDisplay-Bold";
+  src:url("../fonts/RedHatDisplay-Bold.ttf") format("truetype");
+  font-weight: 700; 
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RedHatDisplay-ExtraBold";
+  src:url("../fonts/RedHatDisplay-ExtraBold.ttf") format("truetype");
+  font-weight: 800; 
+  font-style: normal;
+  font-display: swap;
+}
+
+.product-intro {
+  width: 430px;
+  max-width: 430px;
+  min-width: 430px;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  background-color: #ff4c00;
+}
+
+.product-intro-topbg {
+  background: #ff4c00;
+  height: 40px;
+}
+
+.product-intro-title {
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ff4c00;
+  min-height: 60px;
+  margin:-10px 0 ;
+}
+
+.product-intro-title-left {
+  display: flex;
+  gap: 5px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.product-intro-title-left h3 {
+  color: #fff;
+  font-weight: normal;
+  font-weight: 500;
+}
+
+.product-intro-title-left h3 span {
+  display: inline-block;
+  width: 45px;
+  height: 28px;
+  font-weight: bold;
+  background: #000;
+  border-radius: 40px 40px 40px 0;
+  text-align: center;
+  line-height: 28px;
+  margin-right: 10px;
+}
+
+.product-intro-title-left p {
+  font-size: 12px;
+  color: #fff;
+}
+
+.product-intro-t-p{
+  font-weight: bold;
+}
+
+.product-intro-t-p span{
+  display: inline-block;
+  width: 18px;
+  height: 10px;
+  background-color: #fff;
+  border-radius: 5px 5px 5px 0px;
+}
+
+.product-intro-title-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* 三条横线样式 */
+.product-intro-title-icon span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: #000;
+  margin: 3px 0;
+  transition: all 0.3s ease;
+  border-radius: 1px;
+  transform-origin: center;
+}
+
+/* 点击后变成叉叉的动画 */
+.product-intro-title-icon.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.product-intro-title-icon.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.product-intro-title-icon.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+.product-intro-title-left2 {
+  position: relative;
+}
+
+.product-intro-title-left2 h3 {
+  font-size: 32px;
+}
+
+.product-intro-title-left2 h3 span {
+  font-family: "RedHatDisplay-ExtraBold";
+  width: auto !important;
+  height: auto !important;
+  padding: 3px 11px;
+  font-size: 20px;
+  vertical-align: middle;
+  margin: 0 10px;
+}
+
+.product-intro-title-img {
+  width: 36px;
+  height: 70px;
+  position: absolute;
+  bottom: -54px;
+  right: 0;
+}

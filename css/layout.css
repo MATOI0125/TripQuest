@@ -1,0 +1,241 @@
+/* 页面布局 */
+.journey-title {
+  margin-top: 20px;
+  font-size: 50px;
+  color: #fff;
+  padding: 0 20px;
+}
+
+.journey-character-title {
+  display: flex;
+}
+
+.journey-character-left {
+  width: 156px;
+  min-height: 50px;
+  position: relative;
+}
+
+.journey-character-left img:first-child {
+  width: 35px;
+  height: 77px;
+  position: absolute;
+  left: 20px;
+  top: 0;
+}
+
+.journey-character-left img:nth-child(2) {
+  width: 47px;
+  height: 67px;
+  position: absolute;
+  left: 35px;
+  top: 10px;
+}
+
+.journey-character-left img:nth-child(3) {
+  width: 28px;
+  height: 71px;
+  position: absolute;
+  left: 88px;
+  top: 4px;
+}
+
+.start-Japanese-box {
+  margin-top: 62px;
+  padding: 0 31px;
+}
+
+.start-Japanese-box2 {
+  margin-top: 20px;
+}
+
+.start-Japanese {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 40px 40px 40px 0;
+  border: 2px solid #fff;
+  background: #000;
+  padding: 12px 16px;
+  display: flex;
+}
+
+.start-Japanese-left {
+  width: 66px;
+  position: relative;
+}
+
+.start-Japanese-left-zh {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ff6439;
+  text-align: center;
+  line-height: 32px;
+  position: absolute;
+  left: 0px;
+  bottom: 6px;
+  z-index: 2;
+  font-weight: 500;
+  color: #000;
+}
+
+.start-Japanese-left-jp {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  text-align: center;
+  line-height: 32px;
+  position: absolute;
+  left: 20px;
+  top: 0;
+  font-weight: 500;
+  color: #000;
+}
+
+.start-Japanese-middle {
+  width: calc(100% - 80px);
+  display: flex;
+  color: #fff;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.start-Japanese-middle a{
+  color: #fff;
+}
+
+.start-Japanese-middle h3 {
+  font-size: 20px;
+}
+
+.start-Japanese-middle p {
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.start-Japanese-middle p .span-color {
+  color: #ff6439;
+}
+
+.start-Japanese-middle p .span-line {
+  color: #959595;
+  margin: 0 5px;
+}
+
+.span-next {
+  width: 6px;
+  height: 12px;
+}
+
+.self-achievement {
+  margin-top: 100px;
+}
+
+.self-achievement h5 {
+  display: block;
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  font-weight: normal;
+  font-family: "RedHatDisplay-ExtraBold"
+}
+
+.self-achievement h1 {
+  font-family: "RedHatDisplay-ExtraBold";
+  font-size: 62px;
+  color: rgba(255, 255, 255, 0.2);
+  text-align: center;
+  margin-top: 30px;
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.self-achievement h1::before,
+.self-achievement h1::after {
+  content: "探索世界";
+  display: block;
+  font-size: 40px;
+  color: #fff;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.self-achievement h1::after {
+  content: "成就自己";
+  top: 30px;
+}
+
+.self-achievement p {
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.rolling-doll {
+  margin-top: 40px;
+  margin-bottom: 78px;
+  display: flex;
+  overflow: hidden;
+  align-items: flex-end;
+  position: relative;
+  width: 100%;
+  height: 120px;
+}
+
+.rolling-doll img {
+  position: absolute;
+  opacity: 0;
+  transition: transform 0.1s linear;
+}
+
+/* 基础动画 */
+@keyframes rollLeft {
+  from {
+    transform: translateX(450px);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-200px);
+    opacity: 1;
+  }
+}
+
+.rolling-doll img.rolling {
+  animation: rollLeft 15s linear;
+}
+
+/* 鼠标悬停时暂停动画 */
+.rolling-doll:hover img {
+  animation-play-state: paused;
+}
+
+.empty-content{
+  height: 70px;
+}
+
+.up{
+  height: 40px;
+  margin-bottom: 35px;
+}
+
+.up .up-content{
+  position: fixed;
+  bottom: 20%;
+  right: 10%;
+  z-index: 999;
+  width: 40px;
+  height: 40px;
+  border-radius: 35px;
+  overflow: hidden;
+  box-shadow: 0px 0px 5px #000000bb;
+}
+
+.up .up-content img{
+  width: 100%;
+}

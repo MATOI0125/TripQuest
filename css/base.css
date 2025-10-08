@@ -1,0 +1,120 @@
+@font-face {
+  font-family: "NotoSansSC-Black";
+  src: url("../fonts/NotoSansSC-Black.woff2") format("woff2"),
+       url("../fonts/NotoSansSC-Black.woff") format("woff"),
+       url("../fonts/NotoSansSC-Black.ttf") format("truetype");
+  font-weight: 900; 
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RedHatDisplay-Bold";
+  src:url("../fonts/RedHatDisplay-Bold.ttf") format("truetype");
+  font-weight: 700; 
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RedHatDisplay-ExtraBold";
+  src:url("../fonts/RedHatDisplay-ExtraBold.ttf") format("truetype");
+  font-weight: 800; 
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  outline: none;
+}
+
+html {
+  background-color: #333;
+}
+
+body,
+html {
+  overflow-x: hidden;
+}
+
+body {
+  width: 430px;
+  margin: 0 auto;
+  max-width: 430px;
+  min-width: 430px;
+  position: relative;
+  font-size: 16px;
+  background-color: #ff4c00;
+  padding-top: 120px;
+}
+
+/* 确保所有主要容器都继承body的宽度限制 */
+.challenge,
+.four-reasons,
+.guied,
+.faq,
+.contact,
+.journey,
+.self-achievement,
+.task-guide,
+.footer {
+  max-width: 430px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+input{
+  padding:10px;
+  box-sizing: border-box;
+}
+
+.familyFontExtraBold {
+  font-family: "RedHatDisplay-ExtraBold";
+  display: flex;
+}
+
+.tqt{
+  font-family: "RedHatDisplay-ExtraBold" !important;
+}
+
+/* 桌面端基础样式调整 */
+@media screen and (min-width: 768px) {
+  html {
+    background-color: transparent;
+  }
+
+  body {
+    padding-top: 0;
+  }
+
+  /* 确保桌面端主要容器都在正确位置 */
+  .challenge,
+  .four-reasons,
+  .guied,
+  .faq,
+  .contact,
+  .journey,
+  .self-achievement,
+  .task-guide,
+  .footer {
+    max-width: 100%;
+    width: 100%;
+  }
+}

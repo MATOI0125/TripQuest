@@ -1,0 +1,78 @@
+/* 表单相关样式 */
+.bf {
+  text-align: center;
+}
+
+.mb2 {
+  height: 0px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.mb2 h2 {
+  height: 55px;
+  background: #f5f5f5;
+  line-height: 55px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mb2 div {
+  height: 570px;
+  background: #ff4c00;
+  text-align: center;
+  padding-top: 20px;
+  border-radius: 0px 0px 40px 40px;
+}
+
+.mb2 div p {
+  width: 298px;
+  text-align: left;
+  font-size: 14px;
+  color: #000;
+  margin: 0 auto;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.mb2 div input,
+.mb2 div select {
+  width: 298px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+}
+
+.mb2 b1mb2 div a {
+  display: inline;
+}
+
+.mb2 div .confirm-btn {
+  width: 176px;
+  height: 48px;
+  border-radius: 30px;
+  background: #000000;
+  margin: 10px auto;
+  padding-top: 0px;
+  line-height: 46px;
+  color: white;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+}
+
+.texta{
+  border: 0;
+  width: 76%;
+  height: 186px;
+  margin-top: 25px;
+  border-radius: 15px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.aa {
+  width: 50px !important;
+  height: 50px !important;
+}

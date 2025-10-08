@@ -1,0 +1,473 @@
+/* Swiper轮播相关样式 */
+.swiper-container {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.swiper-wrapper {
+  display: flex;
+  transition-property: transform;
+  box-sizing: content-box;
+}
+
+.swiper-slide {
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition-property: transform;
+}
+
+/* 新手指南轮播 - 单卡片翻转效果 */
+.swiper-slide2 {
+  width: 258px !important; /* 固定宽度 */
+  height: auto !important;
+  border-radius: 25px;
+  padding: 0;
+  background: transparent !important;
+  flex-shrink: 0;
+  position: relative !important; /* 改回相对定位 */
+  cursor: pointer;
+  min-height: 400px;
+  perspective: 1000px;
+  display: block !important;
+  margin: 0 auto !important; /* 使用margin居中 */
+  left: auto !important; /* 重置left */
+  top: auto !important; /* 重置top */
+  transform: none !important; /* 重置transform */
+}
+
+.swiper-slide2.disabled {
+  cursor: not-allowed;
+}
+
+/* 卡片容器 */
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  transition: transform 0.8s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+/* 修正翻转顺序：第一步→第二步→第三步 */
+.flip-card {
+  transform: rotateY(0deg); /* 默认显示第一步 */
+}
+
+.flip-card.step-2 {
+  transform: rotateY(180deg); /* 点击第一步后：显示第二步 */
+}
+
+.flip-card.step-3 {
+  transform: rotateY(0deg); /* 点击第二步后：显示第三步（但第三步内容在0度位置） */
+}
+
+/* 卡片面 - 重新调整步骤显示位置 */
+.card-step {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 25px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 第一步：正面，默认显示 */
+.card-step-1 {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+/* 第二步：背面，翻转180度后显示 */
+.card-step-2 {
+  transform: rotateY(180deg);
+  z-index: 2;
+}
+
+/* 第三步：也放在正面位置，但通过z-index控制显示 */
+.card-step-3 {
+  transform: rotateY(0deg);
+  z-index: 1; /* 默认隐藏在第一步下面 */
+}
+
+/* 当处于第三步状态时，调整z-index */
+.flip-card.step-3 .card-step-1 {
+  z-index: 1; /* 隐藏第一步 */
+}
+
+.flip-card.step-3 .card-step-3 {
+  z-index: 3; /* 显示第三步 */
+}
+
+.swiper-slide2 h4 {
+  text-align: center;
+  color: #ff4c00;
+  font-size: 15px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.swiper-slide-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+  margin-bottom: 20px;
+}
+
+.swiper-slide2 h3 {
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.swiper-slide2 p {
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 点击提示 */
+.click-hint {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: #ff4c00;
+  color: white;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(255, 76, 0, 0.3);
+  animation: pulse 2s infinite;
+}
+
+.click-hint.hidden {
+  display: none;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* 步骤指示器 */
+.step-indicator {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ddd;
+  transition: background 0.3s;
+}
+
+.step-dot.active {
+  background: #ff4c00;
+}
+
+.swiper-container2 {
+  position: relative;
+  padding-bottom: 40px;
+  margin-bottom: 20px;
+  width: 100%;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 450px;
+}
+
+.swiper-container2 .swiper-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  transform: none !important;
+  position: relative !important;
+}
+
+/* Challenge轮播样式 */
+.swiper-container3 {
+  padding-bottom: 35px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.swiper-container3 .swiper-wrapper {
+  display: flex;
+  transition-property: transform;
+}
+
+.swiper-container3 .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: #ff4c00 !important;
+}
+
+.swiper-pagination-bullet {
+  width: 11px !important;
+  height: 11px !important;
+  background-color: #fff !important;
+  opacity: 1 !important;
+}
+
+.swiper-slide3 {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 0;
+  background: none;
+  margin-top: 12px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.swiper-slide3 img {
+  width: 100%;
+  height: 226px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border-radius: 15px !important;
+  display: block;
+}
+
+.swiper-slide3-content {
+  height: 200px;
+  padding: 20px 33px;
+  border-radius: 10px;
+  background: #faf2e7;
+  margin-bottom: 10px;
+}
+
+.swiper-slide3-content h3 {
+  color: #ff6439;
+  font-size: 16px;
+  padding-left: 16px;
+  margin-bottom: 5px;
+  background: #fff;
+  padding: 1px 16px;
+  width: 85px;
+  display: inline-block;
+  border-radius: 40px 40px 40px 0;
+}
+
+.swiper-slide3-content p {
+  font-weight: bold;
+  font-size: 17.5px;
+  color: #000;
+}
+
+.swiper-slide3-content p span {
+  color: #ff4c00;
+}
+
+/* 其他轮播样式 */
+.swiper-slide4 {
+  width: 140px !important;
+  height: 147px !important;
+  border-radius: 15px !important;
+  flex-shrink: 0;
+}
+
+.swiper-container4 {
+  margin-top: 40px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.swiper-container4 .swiper-wrapper {
+  display: flex;
+  transition-property: transform;
+}
+
+.swiper-slide5 {
+  width: 140px !important;
+  height: 102px !important;
+  border-radius: 15px !important;
+  flex-shrink: 0;
+}
+
+.swiper-container5 {
+  width: 100%;
+  overflow: hidden;
+}
+
+.swiper-container5 .swiper-wrapper {
+  display: flex;
+  transition-property: transform;
+}
+
+/* 提示框样式 */
+.tip {
+  padding: 0 20px;
+}
+
+.tip-content {
+  border: 1px solid #fff;
+  border-radius: 10px;
+  padding: 12px;
+  color: #fff;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.tip-content h4 {
+  width: 135px;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.tip-content h4 img {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.tip-content p {
+  font-size: 12px;
+}
+
+/* 解锁按钮样式 */
+.unlock {
+  width: 263px;
+  height: 64px;
+  border: 2px solid #fff;
+  background: #000;
+  border-radius: 19px;
+  padding: 11px 20px;
+  margin: 0 auto;
+  display: flex;
+  color: #fff;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.unlock-content h4 {
+  font-size: 16px;
+  color: #fff;
+}
+
+.unlock-content p {
+  font-size: 10px;
+  color: #fff;
+}
+
+.unlock img {
+  width: 42px;
+  height: 42px;
+}
+
+/* Go部分样式 */
+.go {
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  padding-bottom: 45px;
+  padding-right: 0;
+}
+
+.go-title {
+  width: 120px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.go-title h3 {
+  font-size: 20px;
+  font-weight: normal;
+  font-family: "RedHatDisplay-Bold";
+}
+
+.go-title h4 {
+  width: 25vw;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.go-title h5 {
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* Challenge轮播的图片圆角处理和位置调整 */
+.challenge .swiper-slide3 {
+  overflow: hidden !important;
+  padding: 0 4px !important; 
+  margin: 12px 0 0 0 !important;
+}
+
+.challenge .swiper-slide3 img {
+  border-radius: 15px !important;
+  margin-top: 0 !important;
+}
+
+.challenge .swiper-container3 {
+  overflow: hidden !important;
+  padding-bottom: 35px !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+
+.challenge .swiper-container3 .swiper-wrapper {
+  margin-left: -4px !important; 
+  margin-right: -4px !important;
+}
+
+/* 特定轮播容器样式 */
+.swiper-container3-1,
+.swiper-container3-2,
+.swiper-container3-3 {
+  overflow: hidden !important;
+  padding-bottom: 35px !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+
+.swiper-container3-1 .swiper-wrapper,
+.swiper-container3-2 .swiper-wrapper,
+.swiper-container3-3 .swiper-wrapper {
+  margin-left: -4px !important; 
+  margin-right: -4px !important;
+  transform-origin: center;
+}
+
+div.swiper-container3-1 .swiper-slide3,
+div.swiper-container3-2 .swiper-slide3,
+div.swiper-container3-3 .swiper-slide3 {
+  padding: 0 4px !important; 
+  margin: 12px 0 0 0 !important;
+}
+
+/* 确保容器wrapper也居中 */
+.swiper-container2 .swiper-wrapper {
+  position: relative !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform: none !important;
+}
+
+
